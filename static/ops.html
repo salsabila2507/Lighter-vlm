@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ops — LIGHTEROPS</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="ops">
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">LIGHTER<span class="dim">OPS</span></a>
+    <div class="nav-right">
+      <span id="connStatus" class="conn-badge">—</span>
+      <span id="walletAddr" class="wallet-addr"></span>
+      <button id="btnWallet" class="btn btn-primary btn-sm">Connect wallet</button>
+      <button id="btnLogout" class="btn btn-ghost btn-sm hidden">Sign out</button>
+    </div>
+  </div>
+</nav>
+
+<main class="ops-main">
+
+  <div id="setup" class="panel hidden">
+    <div class="panel-head"><h2>Lighter API key</h2><span class="panel-sub">Encrypted at rest · only used to sign orders</span></div>
+    <form id="credForm" class="grid-3">
+      <label>Account index
+        <input type="number" id="credAccount" min="0" value="1" required>
+      </label>
+      <label>API key index <span class="dim">(4–254)</span>
+        <input type="number" id="credKeyIndex" min="4" max="254" value="10" required>
+      </label>
+      <label>API private key <span class="dim">(hex)</span>
+        <input type="password" id="credKey" placeholder="0x… (64 bytes)" autocomplete="off" required>
+      </label>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Save credential</button>
+      </div>
+    </form>
+    <p id="credMsg" class="msg"></p>
+  </div>
+
+  <div class="cols">
+    <section class="panel">
+      <div class="panel-head"><h2>New session</h2><span class="panel-sub">Demo mode needs no API key</span></div>
+      <form id="sessionForm" class="stack">
+        <div class="grid-2">
+          <label>Asset
+            <select id="selMarket" required><option value="">Loading markets…</option></select>
+          </label>
+          <label>Mode
+            <select id="selMode">
+              <option value="demo">Demo (paper)</option>
+              <option value="live">Live</option>
+            </select>
+          </label>
+          <label>Preset
+            <select id="selPreset">
+              <option value="maker">Maker</option>
+              <option value="goto">Goto</option>
+              <option value="hulk">Hulk</option>
+              <option value="guru">Guru</option>
+            </select>
+          </label>
+          <label>Order size (USD, min $25)
+            <input type="number" id="inpSize" min="25" step="1" value="30" required>
+          </label>
+          <label>Account index
+            <input type="number" id="inpAccount" min="0" value="1" required>
+          </label>
+          <label>Session stop-loss (USD)
+            <input type="number" id="inpStop" min="0.5" step="0.5" value="5" required>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="btnCreate">Create session</button>
+        </div>
+      </form>
+      <p id="sessionMsg" class="msg"></p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Summary</h2>
+        <span class="panel-sub">all sessions</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span class="kpi-v" id="kpiVolume">$0</span><span class="kpi-k">Volume</span></div>
+        <div class="kpi"><span class="kpi-v" id="kpiPnl">$0</span><span class="kpi-k">Net PnL</span></div>
+        <div class="kpi"><span class="kpi-v" id="kpiCpm">0</span><span class="kpi-k">CPM</span></div>
+        <div class="kpi"><span class="kpi-v" id="kpiFills">0</span><span class="kpi-k">Fills</span></div>
+      </div>
+      <div id="assetBreakdown" class="asset-list"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Sessions</h2>
+      <span class="panel-sub">metrics refresh every 5s</span>
+    </div>
+    <div class="table-wrap">
+      <table id="sessionTable">
+        <thead>
+          <tr>
+            <th>Asset</th><th>Preset</th><th>Mode</th><th>Status</th><th>Quotes</th>
+            <th>Position</th><th>Fills</th><th>Volume</th><th>Net PnL</th><th>CPM</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast hidden" id="toast"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

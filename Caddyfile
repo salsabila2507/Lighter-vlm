@@ -1,0 +1,6 @@
+# Caddy reverse proxy: auto HTTPS (Let's Encrypt) for the LighterOps dashboard.
+# Domain is read from XYZD_DOMAIN in .env. Set an A/AAAA record pointing to
+# this server first. Requests are forwarded to the lighterops app container.
+{$XYZD_DOMAIN} {
+	reverse_proxy lighterops:8000
+}

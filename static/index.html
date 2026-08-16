@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIGHTER OPS — Autonomous Market Making</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="landing">
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">LIGHTER<span class="dim">OPS</span></a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#feat">Features</a>
+      <a class="btn btn-ghost" href="/ops">Open Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-tag">AUTONOMOUS MARKET MAKING · LIGHTER PERPS</p>
+    <h1>Provide liquidity on Lighter.<br><span class="grad">Let the bot do the work.</span></h1>
+    <p class="hero-sub">
+      Two-sided post-only quoting with adaptive spread, inventory-aware skew and
+      stop-loss protection — running in your browser. Demo mode included.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/ops">Launch the bot</a>
+      <a class="btn btn-ghost" href="#how">See how it works</a>
+    </div>
+  </div>
+</header>
+
+<section id="how" class="section">
+  <div class="section-inner">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <h3>Connect wallet</h3>
+        <p>Sign in with any EVM wallet. Your session is yours alone — nothing is shared.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <h3>Add API key</h3>
+        <p>Paste the Lighter API private key for your account. It is encrypted at rest and only used to sign orders.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <h3>Pick an asset</h3>
+        <p>Choose from live Lighter markets, set your order size, preset and stop-loss. Run in demo first.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">04</span>
+        <h3>Let it quote</h3>
+        <p>The engine quotes both sides post-only, skews away from inventory and auto-pauses on stale feeds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="feat" class="section section-dark">
+  <div class="section-inner">
+    <h2>Built for the desk</h2>
+    <div class="feats">
+      <div class="feat"><h4>Adaptive spread</h4><p>Widens on volatility and toxic flow, tightens when calm.</p></div>
+      <div class="feat"><h4>Inventory skew</h4><p>Shifts quotes to bleed off risk instead of stacking it.</p></div>
+      <div class="feat"><h4>Microprice fair value</h4><p>Blends top-of-book depth into every quote.</p></div>
+      <div class="feat"><h4>Stop-loss</h4><p>Hard session loss limit that cancels quotes, never blinds.</p></div>
+      <div class="feat"><h4>Stale-feed guard</h4><p>Auto-pauses quoting when the tape goes quiet.</p></div>
+      <div class="feat"><h4>Live metrics</h4><p>Volume, fees, CPM and PnL streamed every 5 seconds.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>LIGHTEROPS · Autonomous market making for Lighter perps</span>
+    <span class="dim">Not financial advice. Trade at your own risk.</span>
+  </div>
+</footer>
+</body>
+</html>
